@@ -3,11 +3,11 @@ import {
   FiArrowUpRight,
   FiBookOpen,
   FiCheckCircle,
-  FiFileText,
+  FiExternalLink,
+  FiAward,
 } from "react-icons/fi";
 
 import Reveal from "./Reveal";
-
 
 const papers = [
   {
@@ -21,13 +21,19 @@ const papers = [
       "IEEE IMSA 2026",
 
     status:
-      "Accepted & Presented",
+      "Published & Presented",
 
     image:
       "/images/research/gis-aware-wsn-paper-preview.png",
 
     pdf:
       "/papers/gis-aware-wsn-wildfire-paper.pdf",
+
+    ieee:
+      "https://ieeexplore.ieee.org/document/11700383",
+
+    certificate:
+      "/images/research/gis-participation-certificate.jpeg",
 
     description:
       "A GIS-aware wireless sensor network framework combining terrain-constrained deployment, adaptive pruning and spatial optimization for scalable early forest fire detection.",
@@ -70,13 +76,19 @@ const papers = [
       "IEEE IMSA 2026",
 
     status:
-      "Accepted & Presented",
+      "Published & Presented",
 
     image:
       "/images/research/har-extra-trees-paper-preview.png",
 
     pdf:
       "/papers/har-extra-trees-paper.pdf",
+
+    ieee:
+      "https://ieeexplore.ieee.org/document/11700373",
+
+    certificate:
+      "/images/research/har-participation-certificate.jpeg",
 
     description:
       "A lightweight and interpretable Human Activity Recognition framework using magnitude-enhanced statistical features and an Extra Trees ensemble classifier.",
@@ -109,7 +121,6 @@ const papers = [
   },
 ];
 
-
 function Research() {
   return (
     <section
@@ -118,9 +129,9 @@ function Research() {
     >
       <div className="container">
 
-        {/* ============================================
+        {/* =================================================
             SECTION HEADING
-        ============================================ */}
+        ================================================= */}
 
         <Reveal>
           <div className="research-heading-premium">
@@ -137,24 +148,22 @@ function Research() {
             </h2>
 
             <p>
-              Peer-reviewed research accepted and presented
-              at the IEEE International Conference on
-              Intelligent Methods, Systems & Applications.
+              Peer-reviewed research published in IEEE Xplore
+              and presented at the IEEE International Conference
+              on Intelligent Methods, Systems & Applications.
             </p>
 
           </div>
         </Reveal>
 
 
-        {/* ============================================
-            CONFERENCE
-        ============================================ */}
+        {/* =================================================
+            CONFERENCE IDENTITY
+        ================================================= */}
 
         <Reveal>
-
           <motion.div
             className="conference-showcase"
-
             whileHover={{
               y: -4,
             }}
@@ -229,22 +238,20 @@ function Research() {
             </div>
 
           </motion.div>
-
         </Reveal>
 
 
-        {/* ============================================
+        {/* =================================================
             PUBLICATIONS HEADING
-        ============================================ */}
+        ================================================= */}
 
         <Reveal>
-
           <div className="research-publications-heading">
 
             <div>
 
               <span>
-                SELECTED RESEARCH
+                IEEE PUBLICATIONS
               </span>
 
               <h3>
@@ -253,20 +260,19 @@ function Research() {
 
             </div>
 
-
             <p>
-              Research spanning intelligent sensing,
-              optimization and machine learning systems.
+              Two peer-reviewed papers published in IEEE Xplore
+              covering intelligent sensing, optimization and
+              machine learning.
             </p>
 
           </div>
-
         </Reveal>
 
 
-        {/* ============================================
+        {/* =================================================
             PAPERS
-        ============================================ */}
+        ================================================= */}
 
         <div className="research-paper-list">
 
@@ -279,19 +285,17 @@ function Research() {
 
               <motion.article
                 className={`research-paper-card paper-${paper.accent}`}
-
                 whileHover={{
                   y: -6,
                 }}
-
                 transition={{
                   duration: 0.3,
                 }}
               >
 
-                {/* ================================
+                {/* =================================
                     PAPER PREVIEW
-                ================================ */}
+                ================================= */}
 
                 <div className="research-paper-media">
 
@@ -311,24 +315,24 @@ function Research() {
 
                   <span className="paper-pdf-badge">
 
-                    <FiFileText />
+                    <FiCheckCircle />
 
-                    IEEE PAPER
+                    PUBLISHED ON IEEE XPLORE
 
                   </span>
 
                 </div>
 
 
-                {/* ================================
-                    PAPER DETAILS
-                ================================ */}
+                {/* =================================
+                    PAPER CONTENT
+                ================================= */}
 
                 <div className="research-paper-content">
 
                   <div>
 
-                    {/* Meta */}
+                    {/* META */}
 
                     <div className="paper-meta">
 
@@ -348,28 +352,28 @@ function Research() {
                     </div>
 
 
-                    {/* Category */}
+                    {/* CATEGORY */}
 
                     <span className="paper-category">
                       {paper.category}
                     </span>
 
 
-                    {/* Title */}
+                    {/* TITLE */}
 
                     <h3>
                       {paper.title}
                     </h3>
 
 
-                    {/* Description */}
+                    {/* DESCRIPTION */}
 
                     <p className="paper-description">
                       {paper.description}
                     </p>
 
 
-                    {/* Tags */}
+                    {/* TECHNOLOGIES */}
 
                     <div className="paper-technologies">
 
@@ -386,7 +390,7 @@ function Research() {
                     </div>
 
 
-                    {/* Metrics */}
+                    {/* METRICS */}
 
                     <div className="paper-metrics">
 
@@ -411,35 +415,77 @@ function Research() {
                   </div>
 
 
-                  {/* ================================
-                      ACTION
-                  ================================ */}
+                  {/* =================================
+                      ACTIONS
+                  ================================= */}
 
                   <div className="research-paper-actions">
 
-                    <motion.a
-                      href={paper.pdf}
-                      target="_blank"
-                      rel="noreferrer"
+                    <div className="research-paper-buttons">
 
-                      className="paper-primary-button"
+                      {/* IEEE XPLORE */}
 
-                      whileHover={{
-                        x: 4,
-                      }}
-                    >
+                      <motion.a
+                        href={paper.ieee}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="paper-primary-button"
+                        whileHover={{
+                          y: -2,
+                        }}
+                      >
 
-                      <FiBookOpen />
+                        <FiExternalLink />
 
-                      View Paper
+                        IEEE Xplore
 
-                      <FiArrowUpRight />
+                        <FiArrowUpRight />
 
-                    </motion.a>
+                      </motion.a>
+
+
+                      {/* PDF */}
+
+                      <motion.a
+                        href={paper.pdf}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="paper-secondary-button"
+                        whileHover={{
+                          y: -2,
+                        }}
+                      >
+
+                        <FiBookOpen />
+
+                        View PDF
+
+                      </motion.a>
+
+
+                      {/* CERTIFICATE */}
+
+                      <motion.a
+                        href={paper.certificate}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="paper-certificate-button"
+                        whileHover={{
+                          y: -2,
+                        }}
+                      >
+
+                        <FiAward />
+
+                        Presentation Certificate
+
+                      </motion.a>
+
+                    </div>
 
 
                     <span className="paper-format">
-                      PDF · IEEE Format
+                      IEEE Xplore · IMSA 2026
                     </span>
 
                   </div>
@@ -455,9 +501,9 @@ function Research() {
         </div>
 
 
-        {/* ============================================
+        {/* =================================================
             SUMMARY
-        ============================================ */}
+        ================================================= */}
 
         <Reveal>
 
@@ -470,7 +516,7 @@ function Research() {
               </strong>
 
               <span>
-                Research Papers
+                Published Papers
               </span>
 
             </div>
@@ -483,7 +529,7 @@ function Research() {
               </strong>
 
               <span>
-                Conference Research
+                IEEE Xplore
               </span>
 
             </div>
@@ -496,7 +542,7 @@ function Research() {
               </strong>
 
               <span>
-                Accepted & Presented
+                Published & Presented
               </span>
 
             </div>
@@ -522,6 +568,5 @@ function Research() {
     </section>
   );
 }
-
 
 export default Research;

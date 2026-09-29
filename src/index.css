@@ -13503,3 +13503,378 @@ img {
   }
 
 }
+
+/* =====================================================
+   PAPER ACTIONS
+===================================================== */
+
+.research-paper-actions {
+  margin-top: 30px;
+
+  padding-top: 22px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.055);
+}
+
+
+.research-paper-buttons {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+
+/* IEEE PRIMARY */
+
+.paper-primary-button {
+  min-height: 43px;
+
+  padding: 0 16px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border-radius: 10px;
+
+  background: #087cff;
+
+  color: #fff;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 10px 30px
+    rgba(8, 124, 255, 0.16);
+}
+
+
+/* PDF */
+
+.paper-secondary-button {
+  min-height: 43px;
+
+  padding: 0 15px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border:
+    1px solid #1c3c60;
+
+  border-radius: 10px;
+
+  background:
+    rgba(8, 120, 255, 0.035);
+
+  color: #79a8d8;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+
+/* CERTIFICATE */
+
+.paper-certificate-button {
+  min-height: 43px;
+
+  padding: 0 15px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border:
+    1px solid rgba(194, 155, 80, 0.26);
+
+  border-radius: 10px;
+
+  background:
+    rgba(194, 155, 80, 0.045);
+
+  color: #c9ae78;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+
+.paper-primary-button:hover {
+  background: #1688ff;
+}
+
+
+.paper-secondary-button:hover {
+  border-color:
+    rgba(73, 145, 224, 0.55);
+
+  color: #9cc6ef;
+}
+
+
+.paper-certificate-button:hover {
+  border-color:
+    rgba(211, 173, 95, 0.52);
+
+  color: #e1c58c;
+}
+
+
+.paper-format {
+  flex-shrink: 0;
+
+  color: #516477;
+
+  font-size: 8px;
+
+  letter-spacing: 0.5px;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 760px) {
+
+  .research-paper-actions {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+
+  .research-paper-buttons {
+    width: 100%;
+  }
+
+
+  .paper-primary-button,
+  .paper-secondary-button,
+  .paper-certificate-button {
+    flex: 1;
+
+    min-width: 135px;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .research-paper-buttons {
+    flex-direction: column;
+  }
+
+
+  .paper-primary-button,
+  .paper-secondary-button,
+  .paper-certificate-button {
+    width: 100%;
+  }
+
+}
+
+/* =====================================================
+   PROJECT ACTIONS
+===================================================== */
+
+.project-actions {
+  margin-top: 28px;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+
+/* =====================================================
+   LIVE DEMO
+===================================================== */
+
+.project-live {
+  min-height: 44px;
+
+  padding:
+    0
+    16px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border-radius: 10px;
+
+  background: #087cff;
+
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 12px 30px
+    rgba(8, 124, 255, 0.15);
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.project-live:hover {
+  background: #1590ff;
+
+  box-shadow:
+    0 15px 36px
+    rgba(8, 124, 255, 0.22);
+}
+
+
+/* =====================================================
+   GITHUB
+===================================================== */
+
+.project-github {
+  min-height: 44px;
+
+  padding:
+    0
+    16px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border:
+    1px solid #243b56;
+
+  border-radius: 10px;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  color: #abc0d6;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.project-github:hover {
+  border-color:
+    rgba(80, 150, 225, 0.55);
+
+  background:
+    rgba(8, 120, 255, 0.04);
+
+  color: #d3e5f8;
+}
+
+
+/* =====================================================
+   FOOTIFY ACCENT
+===================================================== */
+
+.featured-sky::after {
+  content: "";
+
+  width: 320px;
+  height: 320px;
+
+  position: absolute;
+
+  right: -180px;
+  bottom: -190px;
+
+  border-radius: 50%;
+
+  background: #35c6f4;
+
+  filter: blur(90px);
+
+  opacity: 0.09;
+
+  pointer-events: none;
+}
+
+
+.featured-sky .featured-project-category {
+  color: #50c8ee;
+}
+
+
+.featured-sky .featured-project-tech span {
+  color: #68b8d4;
+
+  border-color:
+    rgba(53, 198, 244, 0.22);
+
+  background:
+    rgba(53, 198, 244, 0.04);
+}
+
+@media (max-width: 520px) {
+
+  .project-actions {
+    width: 100%;
+  }
+
+  .project-live,
+  .project-github {
+    flex: 1;
+
+    min-width: 130px;
+  }
+
+}

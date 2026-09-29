@@ -55,25 +55,31 @@ const badges = [
 const certificates = [
   {
     title:
-      "Full Stack Web Development using PHP & Laravel",
-
+      "Full Stack Web Development Diploma",
+  
     issuer:
       "Telecom Egypt (WE)",
-
+  
     category:
       "FULL-STACK DEVELOPMENT",
-
-    date: "",
-
-    brand: "WE",
-
-    image: null,
-
-    credential: null,
-
-    certificate: null,
-
-    accent: "we",
+  
+    date:
+      "Jul 2025 — Mar 2026",
+  
+    brand:
+      "WE",
+  
+    image:
+      "/images/certifications/we_php.png",
+  
+    credential:
+      null,
+  
+    certificate:
+      "/certificates/we-full-stack-web-development-certificate.pdf",
+  
+    accent:
+      "we",
   },
 
   {

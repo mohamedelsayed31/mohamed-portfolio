@@ -1,18 +1,27 @@
 import { motion } from "framer-motion";
-import { FiArrowUpRight } from "react-icons/fi";
+import {
+  FiArrowUpRight,
+  FiExternalLink,
+} from "react-icons/fi";
+
 import { FaGithub } from "react-icons/fa6";
+
 import Reveal from "./Reveal";
+
 
 const projects = [
   {
-    category: "Automotive Management Platform",
+    category:
+      "Automotive Management Platform",
 
-    title: "AutoStock",
+    title:
+      "AutoStock",
 
     description:
       "A full-stack automotive inventory management system built to manage vehicles, stock, suppliers, sales, reports and business analytics through one unified platform.",
 
-    image: "/images/autostock-showcase.png",
+    image:
+      "/images/autostock-showcase.png",
 
     tech: [
       "ASP.NET Core",
@@ -25,18 +34,26 @@ const projects = [
     github:
       "https://github.com/mohamedelsayed31/AutoStock",
 
-    accent: "orange",
+    live:
+      null,
+
+    accent:
+      "orange",
   },
 
-  {
-    category: "English Learning Platform",
 
-    title: "ElmasrawyVerse",
+  {
+    category:
+      "English Learning Platform",
+
+    title:
+      "ElmasrawyVerse",
 
     description:
       "A modern full-stack English learning platform featuring structured courses, assessments, progress tracking, student management and certificates.",
 
-    image: "/images/elmasrawyverse.png",
+    image:
+      "/images/elmasrawyverse.png",
 
     tech: [
       "Laravel",
@@ -48,18 +65,26 @@ const projects = [
     github:
       "https://github.com/mohamedelsayed31/elmasrawyverse-english-learning-platform",
 
-    accent: "red",
+    live:
+      null,
+
+    accent:
+      "red",
   },
 
-  {
-    category: "Print Shop Management Platform",
 
-    title: "Smart Printer System",
+  {
+    category:
+      "Print Shop Management Platform",
+
+    title:
+      "Smart Printer System",
 
     description:
       "An Arabic-first full-stack print shop management platform featuring role-based access, employee attendance, print-job management, warehouse inventory, financial and administrative reporting, and AI-assisted paper-waste analysis.",
 
-    image: "/images/smart-printer-showcase.png",
+    image:
+      "/images/smart-printer-showcase.png",
 
     tech: [
       "React",
@@ -72,18 +97,62 @@ const projects = [
     github:
       "https://github.com/mohamedelsayed31/smart-printer-management-system",
 
-    accent: "blue",
+    live:
+      null,
+
+    accent:
+      "blue",
   },
 
-  {
-    category: "IoT Safety Monitoring System",
 
-    title: "Smart Protection System",
+  /* =====================================================
+     FOOTIFY
+  ===================================================== */
+
+  {
+    category:
+      "Sneaker E-Commerce Platform",
+
+    title:
+      "Footify",
+
+    description:
+      "A modern and responsive sneaker e-commerce experience featuring product browsing, detailed product views, shopping cart functionality and a clean interface optimized across desktop and mobile devices.",
+
+    image:
+      "/images/footify-showcase.png",
+
+    tech: [
+      "React",
+      "JavaScript",
+      "CSS",
+      "Responsive Design",
+      "E-Commerce",
+    ],
+
+    github:
+      "https://github.com/mohamedelsayed31/footify-react-ecommerce",
+
+    live:
+      "https://tight-sun-7b78.me6877818.workers.dev/",
+
+    accent:
+      "sky",
+  },
+
+
+  {
+    category:
+      "IoT Safety Monitoring System",
+
+    title:
+      "Smart Protection System",
 
     description:
       "An IoT-based fire and environmental safety monitoring system integrating Arduino sensors with a Flutter mobile application for real-time smoke, temperature and humidity monitoring, event history and automated safety alerts.",
 
-    image: "/images/fire-detection-showcase.png",
+    image:
+      "/images/fire-detection-showcase.png",
 
     tech: [
       "Arduino",
@@ -97,7 +166,11 @@ const projects = [
     github:
       "https://github.com/mohamedelsayed31/GIS-Aware-WSN-Wildfire-Detection",
 
-    accent: "cyan",
+    live:
+      null,
+
+    accent:
+      "cyan",
   },
 ];
 
@@ -107,32 +180,64 @@ const projects = [
 ===================================================== */
 
 function ProjectActions({ project }) {
-  if (!project.github || project.github === "#") {
+  if (!project.github && !project.live) {
     return null;
   }
 
   return (
     <div className="project-actions">
-      <motion.a
-        href={project.github}
-        target="_blank"
-        rel="noreferrer"
-        className="project-github"
-        whileHover={{
-          y: -3,
-        }}
-        whileTap={{
-          scale: 0.97,
-        }}
-      >
-        <FaGithub />
 
-        <span>
-          GitHub
-        </span>
+      {/* LIVE DEMO */}
 
-        <FiArrowUpRight />
-      </motion.a>
+      {project.live && (
+        <motion.a
+          href={project.live}
+          target="_blank"
+          rel="noreferrer"
+          className="project-live"
+          whileHover={{
+            y: -3,
+          }}
+          whileTap={{
+            scale: 0.97,
+          }}
+        >
+          <FiExternalLink />
+
+          <span>
+            Live Demo
+          </span>
+
+          <FiArrowUpRight />
+        </motion.a>
+      )}
+
+
+      {/* GITHUB */}
+
+      {project.github && (
+        <motion.a
+          href={project.github}
+          target="_blank"
+          rel="noreferrer"
+          className="project-github"
+          whileHover={{
+            y: -3,
+          }}
+          whileTap={{
+            scale: 0.97,
+          }}
+        >
+          <FaGithub />
+
+          <span>
+            GitHub
+          </span>
+
+          <FiArrowUpRight />
+        </motion.a>
+      )}
+
     </div>
   );
 }
@@ -150,9 +255,9 @@ function Projects() {
     >
       <div className="container">
 
-        {/* =========================
+        {/* =================================================
             SECTION HEADING
-        ========================= */}
+        ================================================= */}
 
         <Reveal>
           <div className="projects-redesign-heading">
@@ -169,18 +274,18 @@ function Projects() {
             </h2>
 
             <p>
-              A selection of full-stack, software engineering
-              and connected-system projects built around
-              practical problems and real user experiences.
+              A selection of full-stack, software engineering,
+              e-commerce and connected-system projects built
+              around practical problems and real user experiences.
             </p>
 
           </div>
         </Reveal>
 
 
-        {/* =========================
-            ALL PROJECTS
-        ========================= */}
+        {/* =================================================
+            PROJECTS
+        ================================================= */}
 
         <div className="featured-projects">
 
@@ -201,21 +306,25 @@ function Projects() {
                 }}
               >
 
-                {/* =====================
+                {/* =========================================
                     PROJECT IMAGE
-                ===================== */}
+                ========================================= */}
 
                 <div className="featured-project-media">
 
                   <img
                     src={project.image}
-                    alt={`${project.title} platform showcase`}
+                    alt={`${project.title} project showcase`}
                     loading="lazy"
+
                     onError={(e) => {
-                      e.currentTarget.style.display = "none";
+                      e.currentTarget.style.display =
+                        "none";
 
                       e.currentTarget
-                        .closest(".featured-project-media")
+                        .closest(
+                          ".featured-project-media"
+                        )
                         ?.classList.add(
                           "featured-image-error"
                         );
@@ -226,17 +335,19 @@ function Projects() {
                   {/* FALLBACK */}
 
                   <div className="featured-project-placeholder">
+
                     <strong>
                       {project.title}
                     </strong>
+
                   </div>
 
                 </div>
 
 
-                {/* =====================
+                {/* =========================================
                     PROJECT CONTENT
-                ===================== */}
+                ========================================= */}
 
                 <div className="featured-project-body">
 
@@ -262,9 +373,11 @@ function Projects() {
                     <div className="featured-project-tech">
 
                       {project.tech.map((item) => (
+
                         <span key={item}>
                           {item}
                         </span>
+
                       ))}
 
                     </div>
@@ -272,7 +385,7 @@ function Projects() {
                   </div>
 
 
-                  {/* GITHUB */}
+                  {/* ACTIONS */}
 
                   <ProjectActions
                     project={project}
@@ -292,5 +405,6 @@ function Projects() {
     </section>
   );
 }
+
 
 export default Projects;
