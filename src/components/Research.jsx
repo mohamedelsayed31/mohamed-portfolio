@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import {
   FiArrowUpRight,
-  FiBookOpen,
+
   FiCheckCircle,
   FiExternalLink,
   FiAward,
@@ -23,14 +23,14 @@ const papers = [
     status:
       "Published & Presented",
 
-    image:
-      "/images/research/gis-aware-wsn-paper-preview.png",
 
-    pdf:
-      "/papers/gis-aware-wsn-wildfire-paper.pdf",
+
+
 
     ieee:
       "https://ieeexplore.ieee.org/document/11700383",
+
+    doi: "10.1109/IMSA70415.2026.11700383",
 
     certificate:
       "/images/research/gis-participation-certificate.jpeg",
@@ -54,11 +54,11 @@ const papers = [
       },
       {
         value: "23.7%",
-        label: "Fewer Nodes",
+        label: "Fewer Nodes vs. Square Grid",
       },
       {
         value: "0.82 s",
-        label: "Response Latency",
+        label: "Prototype Response Latency",
       },
     ],
 
@@ -78,14 +78,14 @@ const papers = [
     status:
       "Published & Presented",
 
-    image:
-      "/images/research/har-extra-trees-paper-preview.png",
 
-    pdf:
-      "/papers/har-extra-trees-paper.pdf",
+
+
 
     ieee:
       "https://ieeexplore.ieee.org/document/11700373",
+
+    doi: "10.1109/IMSA70415.2026.11700373",
 
     certificate:
       "/images/research/har-participation-certificate.jpeg",
@@ -302,8 +302,8 @@ function Research() {
                   <div className="paper-document">
 
                     <img
-                      src={paper.image}
-                      alt={`${paper.title} first page`}
+                      src={paper.certificate}
+                      alt={`${paper.title} presentation certificate`}
                       loading="lazy"
                     />
 
@@ -444,25 +444,6 @@ function Research() {
                       </motion.a>
 
 
-                      {/* PDF */}
-
-                      <motion.a
-                        href={paper.pdf}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="paper-secondary-button"
-                        whileHover={{
-                          y: -2,
-                        }}
-                      >
-
-                        <FiBookOpen />
-
-                        View PDF
-
-                      </motion.a>
-
-
                       {/* CERTIFICATE */}
 
                       <motion.a
@@ -485,7 +466,7 @@ function Research() {
 
 
                     <span className="paper-format">
-                      IEEE Xplore · IMSA 2026
+                      DOI: {paper.doi}
                     </span>
 
                   </div>
