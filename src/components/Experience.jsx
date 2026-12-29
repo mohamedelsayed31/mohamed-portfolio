@@ -1,11 +1,11 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   FiArrowUpRight,
   FiMapPin,
   FiMonitor,
-  FiBriefcase,
+  FiChevronDown,
 } from "react-icons/fi";
-
 import Reveal from "./Reveal";
 
 const experiences = [
@@ -201,220 +201,197 @@ const experiences = [
   },
 ];
 
-function Experience() {
+// Keep all internships, grouped by the year in which they ended.
+const experienceGroups = Object.entries(
+  experiences.reduce((groups, experience) => {
+    const year = experience.date.match(/\d{4}$/)?.[0] || "Other";
+    (groups[year] ||= []).push(experience);
+    return groups;
+  }, {})
+).sort(([a], [b]) => Number(b) - Number(a));
+
+const organizationCount = new Set(experiences.map((item) => item.company)).size;
+
+function ExperienceItem({ experience, id, expanded, onToggle }) {
+  const [logoFailed, setLogoFailed] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const showLocation = experience.location !== experience.mode;
+  const visibleSkills = experience.skills.slice(0, 4);
+  const remainingSkills = experience.skills.slice(4);
+
   return (
-    <section
-      className="experience-v3"
-      id="experience"
+    <motion.article
+      className={`xt-card${expanded ? " xt-card--open" : ""}`}
+      whileHover={reduceMotion ? undefined : { y: -2 }}
+      transition={{ duration: 0.2 }}
     >
-      <div className="container">
+      <div className="xt-card-main">
+        <a
+          href={experience.companyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="xt-logo"
+          aria-label={`Visit ${experience.company}`}
+        >
+          {logoFailed ? (
+            <span>{experience.short}</span>
+          ) : (
+            <img
+              src={experience.logo}
+              alt={`${experience.company} logo`}
+              loading="lazy"
+              decoding="async"
+              onError={() => setLogoFailed(true)}
+            />
+          )}
+        </a>
 
-        {/* =========================
-            HEADING
-        ========================= */}
+        <div className="xt-card-info">
+          <h3>{experience.role}</h3>
 
-        <Reveal>
-          <div className="experience-v3-heading">
-            <span>MY JOURNEY</span>
+          <a
+            className="xt-company-name"
+            href={experience.companyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {experience.company}
+            <FiArrowUpRight aria-hidden="true" />
+          </a>
 
-            <h2>
-              Experience<span>.</span>
-            </h2>
+          <div className="xt-skills">
+            {visibleSkills.map((skill) => (
+              <span key={skill}>{skill}</span>
+            ))}
 
-            <p>
-              Professional experience across software development,
-              enterprise systems, networking, banking and Oil & Gas
-              technology.
-            </p>
-          </div>
-        </Reveal>
-
-
-        {/* =========================
-            JOURNEY STATS
-        ========================= */}
-
-        <Reveal>
-          <div className="experience-stats-v3">
-
-            <div>
-              <strong>07</strong>
-              <span>Training Experiences</span>
-            </div>
-
-            <div>
-              <strong>05</strong>
-              <span>Organizations</span>
-            </div>
-
-            <div>
-              <strong>03</strong>
-              <span>Industries</span>
-            </div>
-
-            <div>
-              <strong>2024—26</strong>
-              <span>Professional Journey</span>
-            </div>
-
-          </div>
-        </Reveal>
-
-
-        {/* =========================
-            EXPERIENCE CARDS
-        ========================= */}
-
-        <div className="experience-grid-v3">
-          {experiences.map((experience, index) => (
-            <Reveal
-              key={`${experience.company}-${experience.date}`}
-              delay={(index % 3) * 0.06}
-            >
-              <motion.article
-                className={`experience-card-v3 ${
-                  experience.featured
-                    ? "experience-featured"
-                    : ""
-                }`}
-                whileHover={{
-                  y: -7,
-                }}
-                transition={{
-                  duration: 0.25,
-                }}
+            {!expanded && remainingSkills.length > 0 && (
+              <span
+                className="xt-more-skills"
+                title={remainingSkills.join(", ")}
               >
+                +{remainingSkills.length}
+              </span>
+            )}
 
-                {/* =====================
-                    COMPANY HEADER
-                ===================== */}
-
-                <div className="experience-card-head">
-
-                  <motion.a
-                    href={experience.companyUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="experience-logo-v3"
-                    whileHover={{
-                      scale: 1.06,
-                    }}
-                    whileTap={{
-                      scale: 0.97,
-                    }}
-                    title={`Visit ${experience.company}`}
-                  >
-                    <img
-                      src={experience.logo}
-                      alt={`${experience.company} logo`}
-                      loading="lazy"
-                    />
-                  </motion.a>
-
-
-                  <div className="experience-company">
-
-                    <span>
-                      {experience.date}
-                    </span>
-
-                    <h3>
-                      {experience.short}
-                    </h3>
-
-                  </div>
-
-                </div>
-
-
-                {/* =====================
-                    LOCATION / MODE
-                ===================== */}
-
-                <div className="experience-meta">
-
-                  <span>
-                    <FiMapPin />
-                    {experience.location}
-                  </span>
-
-                  <span>
-                    <FiMonitor />
-                    {experience.mode}
-                  </span>
-
-                </div>
-
-
-                {/* =====================
-                    ROLE
-                ===================== */}
-
-                <div className="experience-role-v3">
-
-                  <FiBriefcase />
-
-                  <h4>
-                    {experience.role}
-                  </h4>
-
-                </div>
-
-
-                {/* =====================
-                    DESCRIPTION
-                ===================== */}
-
-                <p className="experience-description-v3">
-                  {experience.description}
-                </p>
-
-
-                {/* =====================
-                    SKILLS
-                ===================== */}
-
-                <div className="experience-skills-v3">
-
-                  {experience.skills.map((skill) => (
-                    <span key={skill}>
-                      {skill}
-                    </span>
-                  ))}
-
-                </div>
-
-
-                {/* =====================
-                    FOOTER
-                ===================== */}
-
-                <div className="experience-footer-v3">
-
-                  <span>
-                    {experience.company}
-                  </span>
-
-                  <motion.a
-                    href={experience.companyUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    whileHover={{
-                      x: 3,
-                    }}
-                  >
-                    {experience.companyLinkLabel}
-
-                    <FiArrowUpRight />
-                  </motion.a>
-
-                </div>
-
-              </motion.article>
-            </Reveal>
-          ))}
+            {expanded &&
+              remainingSkills.map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
+          </div>
         </div>
 
+        <div className="xt-card-side">
+          <span className="xt-date">{experience.date}</span>
+
+          <div className="xt-meta">
+            <span className="xt-mode">
+              <FiMonitor aria-hidden="true" />
+              {experience.mode}
+            </span>
+            {showLocation && (
+              <span>
+                <FiMapPin aria-hidden="true" />
+                {experience.location}
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className="xt-details-button"
+            aria-expanded={expanded}
+            aria-controls={`${id}-details`}
+            aria-label={`${expanded ? "Hide" : "Show"} details for ${experience.role} at ${experience.company}`}
+            onClick={onToggle}
+          >
+            {expanded ? "Hide details" : "View details"}
+            <FiChevronDown aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <motion.div
+        className="xt-details"
+        id={`${id}-details`}
+        initial={false}
+        animate={{
+          height: expanded ? "auto" : 0,
+          opacity: expanded ? 1 : 0,
+        }}
+        transition={{ duration: reduceMotion ? 0 : 0.25 }}
+        aria-hidden={!expanded}
+      >
+        <div className="xt-details-inner">
+          <p>{experience.description}</p>
+        </div>
+      </motion.div>
+    </motion.article>
+  );
+}
+
+function Experience() {
+  const [openId, setOpenId] = useState(null);
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <section
+      className="xp-timeline"
+      id="experience"
+      aria-labelledby="xp-timeline-title"
+    >
+      <div className="container">
+        <Reveal>
+          <header className="xt-header">
+            <div className="xt-heading">
+              <h2 id="xp-timeline-title">
+                Professional <strong>Experience.</strong>
+              </h2>
+
+              <p>
+                Software development, enterprise systems, IT infrastructure
+                and industry training.
+              </p>
+            </div>
+
+            <div className="xt-summary">
+              <span><strong>{experiences.length}</strong> experiences</span>
+              <span><strong>{organizationCount}</strong> organizations</span>
+            </div>
+          </header>
+        </Reveal>
+
+        <div className="xt-timeline">
+          {experienceGroups.map(([year, items]) => (
+            <div className="xt-year-group" key={year}>
+              <div className="xt-year">
+                <span className="xt-year-marker" aria-hidden="true" />
+                <h3>{year}</h3>
+              </div>
+
+              <div className="xt-year-items">
+                {items.map((experience, index) => {
+                  const id = `xp-${year}-${index}`;
+
+                  return (
+                    <Reveal
+                      key={id}
+                      delay={reduceMotion ? 0 : Math.min(index * 0.055, 0.15)}
+                    >
+                      <ExperienceItem
+                        experience={experience}
+                        id={id}
+                        expanded={openId === id}
+                        onToggle={() =>
+                          setOpenId((current) => current === id ? null : id)
+                        }
+                      />
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

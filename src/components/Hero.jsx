@@ -152,7 +152,7 @@ function Hero() {
             </motion.a>
 
             <motion.a
-              href="/Mohamed_Elsayed_CV.pdf"
+              href="/Software_Engineering_Mohamed_Elsayed_CV.pdf"
               target="_blank"
               rel="noreferrer"
               className="secondary-btn"

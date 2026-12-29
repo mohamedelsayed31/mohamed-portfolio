@@ -1,553 +1,221 @@
-import { motion } from "framer-motion";
-import {
-  FiArrowUpRight,
+import { useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { FiArrowUpRight, FiCheckCircle, FiMaximize2, FiX } from "react-icons/fi";
+import { SiIeee } from "react-icons/si";
 
-  FiCheckCircle,
-  FiExternalLink,
-  FiAward,
-} from "react-icons/fi";
-
-import Reveal from "./Reveal";
+// Paste research-showcase.css at the end of src/index.css.
+const media = "/images/research/showcase/";
+const conference = "International Conference on Intelligent Methods, Systems & Applications";
 
 const papers = [
   {
+    id: "wildfire",
     title:
       "A GIS-Aware Deployment-Optimized Wireless Sensor Network for Early Forest Fire Detection",
-
-    category:
-      "Wireless Sensor Networks · GIS · Wildfire Detection",
-
-    conference:
-      "IEEE IMSA 2026",
-
-    status:
-      "Published & Presented",
-
-
-
-
-
-    ieee:
-      "https://ieeexplore.ieee.org/document/11700383",
-
-    doi: "10.1109/IMSA70415.2026.11700383",
-
-    certificate:
-      "/images/research/gis-participation-certificate.jpeg",
-
     description:
-      "A GIS-aware wireless sensor network framework combining terrain-constrained deployment, adaptive pruning and spatial optimization for scalable early forest fire detection.",
-
-    technologies: [
-      "Wireless Sensor Networks",
-      "GIS",
-      "IoT",
-      "Arduino",
-      "Flutter",
-      "Optimization",
-    ],
-
+      "We used terrain maps to simulate sensor placement across 86.25 km² of forest. We then tested how quickly an Arduino prototype responded to fire indicators under controlled conditions.",
+    illustration: "forest-network.webp",
+    alt: "Illustration of connected sensors across forested hills near a small fire",
+    certificate: "gis-participation-certificate.jpeg",
+    ieee: "https://ieeexplore.ieee.org/document/11700383",
+    doi: "10.1109/IMSA70415.2026.11700383",
+    tags: ["Wireless Sensor Networks", "GIS", "IoT", "Arduino", "Flutter", "Optimization"],
     metrics: [
-      {
-        value: "95.11%",
-        label: "Coverage",
-      },
-      {
-        value: "23.7%",
-        label: "Fewer Nodes vs. Square Grid",
-      },
-      {
-        value: "0.82 s",
-        label: "Prototype Response Latency",
-      },
+      { value: "95.11%", label: "Simulated coverage" },
+      { value: "23.7%", label: "Fewer nodes vs. square grid" },
+      { value: "0.82 s", label: "Avg. prototype response" },
     ],
-
-    accent: "wildfire",
   },
-
   {
+    id: "activity",
     title:
       "Efficient Human Activity Recognition Using Magnitude-Enhanced Statistical Features and Extra Trees Ensemble",
-
-    category:
-      "Machine Learning · Human Activity Recognition",
-
-    conference:
-      "IEEE IMSA 2026",
-
-    status:
-      "Published & Presented",
-
-
-
-
-
-    ieee:
-      "https://ieeexplore.ieee.org/document/11700373",
-
-    doi: "10.1109/IMSA70415.2026.11700373",
-
-    certificate:
-      "/images/research/har-participation-certificate.jpeg",
-
     description:
-      "A lightweight and interpretable Human Activity Recognition framework using magnitude-enhanced statistical features and an Extra Trees ensemble classifier.",
-
-    technologies: [
-      "Machine Learning",
-      "Extra Trees",
-      "WISDM",
-      "UCI HAR",
-      "SHAP",
-      "Python",
-    ],
-
+      "We trained an Extra Trees classifier to identify six activities from accelerometer readings. SHAP analysis showed which features contributed most to its predictions.",
+    illustration: "motion-sensing.webp",
+    alt: "Illustration of a runner with motion sensor markers and signal traces",
+    certificate: "har-participation-certificate.jpeg",
+    ieee: "https://ieeexplore.ieee.org/document/11700373",
+    doi: "10.1109/IMSA70415.2026.11700373",
+    tags: ["Machine Learning", "Extra Trees", "WISDM", "UCI HAR", "SHAP", "Python"],
     metrics: [
-      {
-        value: "97.57%",
-        label: "WISDM Accuracy",
-      },
-      {
-        value: "0.34 MB",
-        label: "Model Size",
-      },
-      {
-        value: "SHAP",
-        label: "Explainability",
-      },
+      { value: "97.57%", label: "WISDM accuracy" },
+      { value: "0.34 MB", label: "Approx. model size" },
+      { value: "0.29 ms", label: "Inference per sample" },
     ],
-
-    accent: "har",
   },
 ];
 
-function Research() {
+function Certificate({ paper }) {
+  const viewer = useRef(null);
+  const src = media + paper.certificate;
+  const titleId = "rsc-certificate-" + paper.id;
+
+  function preview(event) {
+    // Keep normal link behavior for modified clicks and older browsers.
+    if (
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+      !viewer.current?.showModal
+    ) return;
+    event.preventDefault();
+    viewer.current.showModal();
+  }
+
   return (
-    <section
-      className="research-premium-section"
-      id="research"
-    >
-      <div className="container">
+    <>
+      <a
+        className="rsc-certificate"
+        href={src}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-haspopup="dialog"
+        aria-label={`View presentation certificate for ${paper.title}`}
+        onClick={preview}
+      >
+        <img src={src} alt="" width="64" height="45" loading="lazy" />
+        <span>Presentation certificate</span>
+        <FiMaximize2 aria-hidden="true" />
+      </a>
 
-        {/* =================================================
-            SECTION HEADING
-        ================================================= */}
-
-        <Reveal>
-          <div className="research-heading-premium">
-
-            <span className="research-eyebrow">
-              ACADEMIC RESEARCH
-            </span>
-
-            <h2>
-              Research &
-              <span>
-                {" "}Publications.
-              </span>
-            </h2>
-
-            <p>
-              Peer-reviewed research published in IEEE Xplore
-              and presented at the IEEE International Conference
-              on Intelligent Methods, Systems & Applications.
-            </p>
-
-          </div>
-        </Reveal>
-
-
-        {/* =================================================
-            CONFERENCE IDENTITY
-        ================================================= */}
-
-        <Reveal>
-          <motion.div
-            className="conference-showcase"
-            whileHover={{
-              y: -4,
-            }}
-          >
-
-            <div className="conference-banner">
-
-              <img
-                src="/images/research/imsa-banner.jpg"
-                alt="IEEE IMSA Conference"
-              />
-
-              <div className="conference-banner-overlay" />
-
-
-              <div className="conference-banner-content">
-
-                <div className="conference-badge">
-                  IEEE CONFERENCE
-                </div>
-
-                <h3>
-                  International Conference on
-                  <br />
-                  Intelligent Methods, Systems
-                  <br />
-                  & Applications
-                </h3>
-
-                <div className="conference-year">
-                  IMSA 2026
-                </div>
-
-              </div>
-
-            </div>
-
-
-            <div className="conference-school-card">
-
-              <div className="faculty-logo-wrap">
-
-                <img
-                  src="/images/research/msa-cs.webp"
-                  alt="MSA Faculty of Computer Science"
-                />
-
-              </div>
-
-
-              <div>
-
-                <span>
-                  ACADEMIC AFFILIATION
-                </span>
-
-                <h4>
-                  Faculty of Computer Science
-                </h4>
-
-                <p>
-                  October University for Modern
-                  Sciences & Arts
-                </p>
-
-                <strong>
-                  MSA University
-                </strong>
-
-              </div>
-
-            </div>
-
-          </motion.div>
-        </Reveal>
-
-
-        {/* =================================================
-            PUBLICATIONS HEADING
-        ================================================= */}
-
-        <Reveal>
-          <div className="research-publications-heading">
-
-            <div>
-
-              <span>
-                IEEE PUBLICATIONS
-              </span>
-
-              <h3>
-                Published academic work.
-              </h3>
-
-            </div>
-
-            <p>
-              Two peer-reviewed papers published in IEEE Xplore
-              covering intelligent sensing, optimization and
-              machine learning.
-            </p>
-
-          </div>
-        </Reveal>
-
-
-        {/* =================================================
-            PAPERS
-        ================================================= */}
-
-        <div className="research-paper-list">
-
-          {papers.map((paper, index) => (
-
-            <Reveal
-              key={paper.title}
-              delay={index * 0.1}
+      <dialog
+        ref={viewer}
+        className="rsc-dialog"
+        aria-labelledby={titleId}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) viewer.current.close();
+        }}
+      >
+        <div className="rsc-sheet">
+          <div className="rsc-tools">
+            <strong id={titleId}>Presentation certificate</strong>
+            <a href={src} target="_blank" rel="noopener noreferrer">
+              Open original <FiArrowUpRight aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              aria-label="Close certificate"
+              onClick={() => viewer.current.close()}
             >
-
-              <motion.article
-                className={`research-paper-card paper-${paper.accent}`}
-                whileHover={{
-                  y: -6,
-                }}
-                transition={{
-                  duration: 0.3,
-                }}
-              >
-
-                {/* =================================
-                    PAPER PREVIEW
-                ================================= */}
-
-                <div className="research-paper-media">
-
-                  <div className="paper-document">
-
-                    <img
-                      src={paper.certificate}
-                      alt={`${paper.title} presentation certificate`}
-                      loading="lazy"
-                    />
-
-                  </div>
-
-
-                  <div className="paper-media-gradient" />
-
-
-                  <span className="paper-pdf-badge">
-
-                    <FiCheckCircle />
-
-                    PUBLISHED ON IEEE XPLORE
-
-                  </span>
-
-                </div>
-
-
-                {/* =================================
-                    PAPER CONTENT
-                ================================= */}
-
-                <div className="research-paper-content">
-
-                  <div>
-
-                    {/* META */}
-
-                    <div className="paper-meta">
-
-                      <span className="paper-conference">
-                        {paper.conference}
-                      </span>
-
-
-                      <span className="paper-status">
-
-                        <FiCheckCircle />
-
-                        {paper.status}
-
-                      </span>
-
-                    </div>
-
-
-                    {/* CATEGORY */}
-
-                    <span className="paper-category">
-                      {paper.category}
-                    </span>
-
-
-                    {/* TITLE */}
-
-                    <h3>
-                      {paper.title}
-                    </h3>
-
-
-                    {/* DESCRIPTION */}
-
-                    <p className="paper-description">
-                      {paper.description}
-                    </p>
-
-
-                    {/* TECHNOLOGIES */}
-
-                    <div className="paper-technologies">
-
-                      {paper.technologies.map(
-                        (technology) => (
-
-                          <span key={technology}>
-                            {technology}
-                          </span>
-
-                        )
-                      )}
-
-                    </div>
-
-
-                    {/* METRICS */}
-
-                    <div className="paper-metrics">
-
-                      {paper.metrics.map((metric) => (
-
-                        <div key={metric.label}>
-
-                          <strong>
-                            {metric.value}
-                          </strong>
-
-                          <span>
-                            {metric.label}
-                          </span>
-
-                        </div>
-
-                      ))}
-
-                    </div>
-
-                  </div>
-
-
-                  {/* =================================
-                      ACTIONS
-                  ================================= */}
-
-                  <div className="research-paper-actions">
-
-                    <div className="research-paper-buttons">
-
-                      {/* IEEE XPLORE */}
-
-                      <motion.a
-                        href={paper.ieee}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="paper-primary-button"
-                        whileHover={{
-                          y: -2,
-                        }}
-                      >
-
-                        <FiExternalLink />
-
-                        IEEE Xplore
-
-                        <FiArrowUpRight />
-
-                      </motion.a>
-
-
-                      {/* CERTIFICATE */}
-
-                      <motion.a
-                        href={paper.certificate}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="paper-certificate-button"
-                        whileHover={{
-                          y: -2,
-                        }}
-                      >
-
-                        <FiAward />
-
-                        Presentation Certificate
-
-                      </motion.a>
-
-                    </div>
-
-
-                    <span className="paper-format">
-                      DOI: {paper.doi}
-                    </span>
-
-                  </div>
-
-                </div>
-
-              </motion.article>
-
-            </Reveal>
-
-          ))}
-
+              <FiX aria-hidden="true" />
+            </button>
+          </div>
+          <img
+            src={src}
+            loading="lazy"
+            alt={`IMSA 2026 certificate of participation for ${paper.title}`}
+          />
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+function Paper({ paper }) {
+  const reduceMotion = useReducedMotion();
+  const headingId = "rsc-" + paper.id;
+
+  return (
+    <article className={`rsc-paper rsc-paper--${paper.id}`} aria-labelledby={headingId}>
+      <div className="rsc-art">
+        <img
+          className="rsc-illustration"
+          src={media + paper.illustration}
+          alt={paper.alt}
+          width="1254"
+          height="1254"
+          loading="lazy"
+          decoding="async"
+        />
+        <Certificate paper={paper} />
+      </div>
+
+      <div className="rsc-body">
+        <div className="rsc-meta">
+          <span className="rsc-conference" title={conference}>
+            <SiIeee viewBox="0 8 24 8" aria-label="IEEE" role="img" />
+            IMSA 2026
+          </span>
+          <span className="rsc-status">
+            <FiCheckCircle aria-hidden="true" /> Published &amp; presented
+          </span>
         </div>
 
+        <h3 id={headingId}>{paper.title}</h3>
+        <p className="rsc-description">{paper.description}</p>
 
-        {/* =================================================
-            SUMMARY
-        ================================================= */}
+        <ul className="rsc-tags" aria-label="Topics and technologies">
+          {paper.tags.map((tag) => <li key={tag}>{tag}</li>)}
+        </ul>
 
-        <Reveal>
+        <dl className="rsc-results" aria-label="Research results">
+          {paper.metrics.map(({ value, label }, i) => (
+            <motion.div
+              key={label}
+              initial={reduceMotion ? false : { y: 6 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: reduceMotion ? 0 : 0.38, delay: i * 0.07 }}
+            >
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </motion.div>
+          ))}
+        </dl>
 
-          <div className="research-summary-bar">
+        <div className="rsc-actions">
+          <a
+            className="rsc-xplore"
+            href={paper.ieee}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${paper.title} on IEEE Xplore`}
+          >
+            View on IEEE Xplore <FiArrowUpRight aria-hidden="true" />
+          </a>
+          <a
+            className="rsc-doi"
+            href={`https://doi.org/${paper.doi}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>DOI</span> {paper.doi}
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
 
+export default function Research() {
+  return (
+    <section id="research" className="rsc-showcase" aria-labelledby="rsc-title">
+      <div className="container">
+        <div className="rsc-inner">
+          <div className="rsc-heading">
             <div>
-
-              <strong>
-                02
-              </strong>
-
-              <span>
-                Published Papers
-              </span>
-
+              <h2 id="rsc-title">Research &amp; <strong>Publications.</strong></h2>
+              <p>Two peer-reviewed papers presented at IEEE IMSA 2026 in Giza, Egypt.</p>
             </div>
-
-
-            <div>
-
-              <strong>
-                IEEE
-              </strong>
-
-              <span>
-                IEEE Xplore
-              </span>
-
+            <div className="rsc-school">
+              <img
+                src={media + "msa-cs.webp"}
+                alt=""
+                width="54"
+                height="54"
+                loading="lazy"
+              />
+              <div>
+                <strong>MSA University</strong>
+                <span>Faculty of Computer Science</span>
+              </div>
             </div>
-
-
-            <div>
-
-              <strong>
-                2026
-              </strong>
-
-              <span>
-                Published & Presented
-              </span>
-
-            </div>
-
-
-            <div>
-
-              <strong>
-                MSA
-              </strong>
-
-              <span>
-                Faculty of Computer Science
-              </span>
-
-            </div>
-
           </div>
 
-        </Reveal>
-
+          <div className="rsc-list">
+            {papers.map((paper) => <Paper key={paper.id} paper={paper} />)}
+          </div>
+        </div>
       </div>
     </section>
   );
 }
-
-export default Research;

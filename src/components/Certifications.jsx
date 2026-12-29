@@ -1,599 +1,174 @@
-import { motion } from "framer-motion";
-import {
-  FiArrowUpRight,
-  FiAward,
-  FiFileText,
-  FiShield,
-} from "react-icons/fi";
-
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { FiArrowUpRight, FiFileText, FiShield, FiAward } from "react-icons/fi";
+import { FaLinkedinIn } from "react-icons/fa6";
 import Reveal from "./Reveal";
 
-
-/* =====================================================
-   VERIFIED DIGITAL CREDENTIALS
-===================================================== */
-
-const badges = [
+const credentials = [
   {
-    title: "Introduction to Cybersecurity",
-
-    issuer: "Cisco Networking Academy",
-
-    image:
-      "/images/certifications/cisco-introduction-cybersecurity.png",
-
-    credential:
-      "https://www.credly.com/badges/8587cd2f-c8e7-476c-a9bb-d31320d1e93d/linked_in_profile",
-
-    accent: "cisco",
-
-    label: "VERIFIED CREDENTIAL",
+    title: "Full Stack Web Development Diploma",
+    issuer: "Telecom Egypt (WE)",
+    category: "Full-stack development",
+    detail: "200 hours · React, PHP & Laravel",
+    date: "Jul 2025 – Mar 2026",
+    image: "/images/certifications/we_php.png",
+    imageType: "certificate",
+    certificate: "/certificates/we-full-stack-web-development-certificate.pdf",
+    accent: "we",
   },
-
+  {
+    title: "Project Management Fundamentals",
+    issuer: "IBM SkillsBuild",
+    category: "Project management",
+    date: "Dec 2026",
+    image: "/images/certifications/ibm-project-management.png",
+    imageType: "badge",
+    credential: "https://www.credly.com/badges/f21fb18e-c948-4070-a8a2-18f2259b4997/public_url",
+    certificate: "/certificates/ibm-project-management.pdf",
+    accent: "ibm",
+  },
   {
     title: "Responsible Innovation and Trustworthy AI",
-
     issuer: "SAS",
-
-    image:
-      "/images/certifications/sas-data-science-learn.png",
-
-    credential:
-      "https://www.credly.com/badges/b6f92f4e-e6cf-4b2c-a6e9-4fd0471775e0/linked_in_profile",
-
+    category: "Artificial intelligence",
+    date: "Aug 2025",
+    image: "/images/certifications/sas-data-science-learn.png",
+    imageType: "badge",
+    credential: "https://www.credly.com/badges/b6f92f4e-e6cf-4b2c-a6e9-4fd0471775e0/linked_in_profile",
     accent: "sas",
-
-    label: "VERIFIED CREDENTIAL",
+  },
+  {
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    category: "Cybersecurity",
+    image: "/images/certifications/cisco-introduction-cybersecurity.png",
+    imageType: "badge",
+    credential: "https://www.credly.com/badges/8587cd2f-c8e7-476c-a9bb-d31320d1e93d/linked_in_profile",
+    accent: "cisco",
   },
 ];
 
+const linkedinUrl =
+  "https://www.linkedin.com/in/mohamed-elsayed-444003298/details/certifications/";
 
-/* =====================================================
-   CERTIFICATES & TRAINING
-===================================================== */
+function CredentialCard({ item }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const reduceMotion = useReducedMotion();
 
-const certificates = [
-  {
-    title:
-      "Full Stack Web Development Diploma",
-  
-    issuer:
-      "Telecom Egypt (WE)",
-  
-    category:
-      "FULL-STACK DEVELOPMENT",
-  
-    date:
-      "Jul 2025 — Mar 2026",
-  
-    brand:
-      "WE",
-  
-    image:
-      "/images/certifications/we_php.png",
-  
-    credential:
-      null,
-  
-    certificate:
-      "/certificates/we-full-stack-web-development-certificate.pdf",
-  
-    accent:
-      "we",
-  },
+  return (
+    <motion.article
+      className={`fc-card fc-${item.accent}`}
+      whileHover={reduceMotion ? undefined : { y: -5 }}
+      transition={{ duration: 0.25 }}
+    >
+      <div className={`fc-media fc-media--${item.imageType}`}>
+        {!imageFailed ? (
+          <img
+            src={item.image}
+            alt={item.issuer + " credential"}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <div className="fc-fallback">
+            <FiAward aria-hidden="true" />
+            <span>{item.issuer}</span>
+          </div>
+        )}
+      </div>
 
-  {
-    title:
-      "Prompt Engineering for AI Systems",
+      <div className="fc-content">
+        <span className="fc-category">{item.category}</span>
 
-    issuer:
-      "Dubai Future Foundation",
+        <h3>{item.title}</h3>
 
-    category:
-      "ARTIFICIAL INTELLIGENCE",
+        <p className="fc-issuer">{item.issuer}</p>
 
-    date: "",
+        {(item.detail || item.date) && (
+          <div className="fc-meta">
+            {item.detail && <span>{item.detail}</span>}
+            {item.date && <span>{item.date}</span>}
+          </div>
+        )}
 
-    brand: "DFF",
-
-    image: null,
-
-    credential: null,
-
-    certificate: null,
-
-    accent: "dff",
-  },
-
-  {
-    title:
-      "Web Development Fundamentals",
-
-    issuer:
-      "Sprints",
-
-    category:
-      "WEB DEVELOPMENT",
-
-    date: "",
-
-    brand: "S",
-
-    image:
-      "/images/certifications/sprints-web-development.png",
-
-    credential: null,
-
-    certificate:
-      "/certificates/sprints-web-development.pdf",
-
-    accent: "sprints",
-  },
-
-  {
-    title:
-      "Programming Fundamentals Diploma",
-
-    issuer:
-      "Route IT Training Center",
-
-    category:
-      "PROGRAMMING",
-
-    date:
-      "Oct 2024",
-
-    brand:
-      "R",
-
-    image:
-      "/images/certifications/route-programming-fundamentals.png",
-
-    credential: null,
-
-    certificate:
-      "/certificates/route-programming-fundamentals.pdf",
-
-    accent:
-      "route",
-  },
-
-  {
-    title:
-      "Introduction to MongoDB",
-
-    issuer:
-      "MaharaTech / ITI",
-
-    category:
-      "DATABASE",
-
-    date:
-      "Dec 2024",
-
-    brand:
-      "M",
-
-    image:
-      "/images/certifications/mongodb-introduction.png",
-
-    credential: null,
-
-    certificate:
-      "/certificates/mongodb-introduction.pdf",
-
-    accent:
-      "mongodb",
-  },
-];
-
+        <div className="fc-actions">
+          {item.credential && (
+            <a
+              className="fc-action fc-action--primary"
+              href={item.credential}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Verify ${item.title} on Credly`}
+            >
+              <FiShield aria-hidden="true" />
+              <span>Verify Credential</span>
+              <FiArrowUpRight aria-hidden="true" className="fc-arrow" />
+            </a>
+          )}
+          {item.certificate && (
+            <a
+              className={`fc-action ${item.credential ? "fc-action--secondary" : "fc-action--primary"}`}
+              href={item.certificate}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${item.title} certificate (PDF)`}
+            >
+              <FiFileText aria-hidden="true" />
+              <span>View Certificate</span>
+              <FiArrowUpRight aria-hidden="true" className="fc-arrow" />
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
 
 function Certifications() {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section
-      className="certifications-premium-section"
-      id="certifications"
-    >
+    <section className="featured-credentials" id="certifications" aria-labelledby="fc-title">
       <div className="container">
-
-        {/* =================================================
-            MAIN HEADING
-        ================================================= */}
-
         <Reveal>
-          <div className="cert-premium-heading">
-
-            <span>
-              CONTINUOUS LEARNING
-            </span>
-
-            <h2>
-              Credentials &
-              <strong>
-                {" "}Certifications.
-              </strong>
-            </h2>
-
+          <header className="fc-heading">
+            <span className="fc-eyebrow">Continuous learning</span>
+            <h2 id="fc-title">Featured <strong>Credentials.</strong></h2>
             <p>
-              Professional certifications, verified digital
-              credentials and technical training across software
-              development, AI, cybersecurity and databases.
+              Selected certifications that complement my software
+              engineering journey.
             </p>
-
-          </div>
+          </header>
         </Reveal>
 
-
-        {/* =================================================
-            VERIFIED CREDENTIALS HEADING
-        ================================================= */}
-
-        <Reveal>
-          <div className="credential-section-heading">
-
-            <div>
-              <span>
-                VERIFIED CREDENTIALS
-              </span>
-
-              <h3>
-                Industry-recognized digital badges.
-              </h3>
-            </div>
-
-            <p>
-              Credentials that can be independently verified
-              through their issuing platforms.
-            </p>
-
-          </div>
-        </Reveal>
-
-
-        {/* =================================================
-            DIGITAL BADGES
-        ================================================= */}
-
-        <div className="badge-showcase-grid">
-
-          {badges.map((badge, index) => (
-
-            <Reveal
-              key={badge.title}
-              delay={index * 0.08}
-            >
-
-              <motion.article
-                className={`credential-badge-card ${badge.accent}`}
-                whileHover={{
-                  y: -6,
-                }}
-                transition={{
-                  duration: 0.3,
-                }}
-              >
-
-                {/* BADGE */}
-
-                <div className="badge-visual">
-
-                  <motion.img
-                    src={badge.image}
-                    alt={`${badge.title} badge`}
-                    loading="lazy"
-
-                    whileHover={{
-                      scale: 1.035,
-                    }}
-
-                    transition={{
-                      duration: 0.35,
-                    }}
-                  />
-
-                </div>
-
-
-                {/* INFORMATION */}
-
-                <div className="badge-information">
-
-                  <span className="badge-label">
-
-                    <FiShield />
-
-                    {badge.label}
-
-                  </span>
-
-
-                  <h3>
-                    {badge.title}
-                  </h3>
-
-
-                  <p>
-                    Issued by {badge.issuer}
-                  </p>
-
-
-                  {badge.credential && (
-
-                    <motion.a
-                      href={badge.credential}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="verify-button"
-
-                      whileHover={{
-                        x: 4,
-                      }}
-                    >
-
-                      Verify Credential
-
-                      <FiArrowUpRight />
-
-                    </motion.a>
-
-                  )}
-
-                </div>
-
-              </motion.article>
-
+        <div className="fc-grid">
+          {credentials.map((item, index) => (
+            <Reveal key={item.title} delay={reduceMotion ? 0 : index * 0.07}>
+              <CredentialCard item={item} />
             </Reveal>
-
           ))}
-
         </div>
 
-
-        {/* =================================================
-            CERTIFICATE HEADING
-        ================================================= */}
-
         <Reveal>
-          <div className="certificate-subheading">
-
-            <div>
-
-              <span>
-                CERTIFICATES & TRAINING
-              </span>
-
-              <h3>
-                Learning beyond the classroom.
-              </h3>
-
-            </div>
-
-            <p>
-              Courses and professional training supporting
-              my software engineering journey.
-            </p>
-
-          </div>
-        </Reveal>
-
-
-        {/* =================================================
-            CERTIFICATES
-        ================================================= */}
-
-        <div className="certificates-gallery">
-
-          {certificates.map((cert, index) => (
-
-            <Reveal
-              key={cert.title}
-              delay={(index % 3) * 0.07}
+          <div className="fc-footer">
+            <motion.a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fc-linkedin"
+              whileHover={reduceMotion ? undefined : { y: -3 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
             >
-
-              <motion.article
-                className={`certificate-gallery-card ${cert.accent}`}
-
-                whileHover={{
-                  y: -6,
-                }}
-
-                transition={{
-                  duration: 0.28,
-                }}
-              >
-
-                {/* PREVIEW */}
-
-                <div className="certificate-preview">
-
-                  {cert.image ? (
-
-                    <>
-                      <img
-                        src={cert.image}
-                        alt={cert.title}
-                        loading="lazy"
-                      />
-
-                      <div className="certificate-preview-overlay">
-
-                        <FiFileText />
-
-                        <span>
-                          Certificate
-                        </span>
-
-                      </div>
-                    </>
-
-                  ) : (
-
-                    <div className="certificate-brand-preview">
-
-                      <div className="certificate-brand-mark">
-                        {cert.brand}
-                      </div>
-
-                      <span>
-                        {cert.category}
-                      </span>
-
-                    </div>
-
-                  )}
-
-                </div>
-
-
-                {/* CONTENT */}
-
-                <div className="certificate-content">
-
-                  <div className="certificate-card-meta">
-
-                    <span>
-                      {cert.category}
-                    </span>
-
-                    {cert.date && (
-                      <span>
-                        {cert.date}
-                      </span>
-                    )}
-
-                  </div>
-
-
-                  <h3>
-                    {cert.title}
-                  </h3>
-
-
-                  <p>
-                    {cert.issuer}
-                  </p>
-
-
-                  {(cert.credential ||
-                    cert.certificate) && (
-
-                    <div className="certificate-actions">
-
-                      {cert.credential && (
-
-                        <a
-                          href={cert.credential}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-
-                          <FiAward />
-
-                          Verify Credential
-
-                        </a>
-
-                      )}
-
-
-                      {cert.certificate && (
-
-                        <a
-                          href={cert.certificate}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-
-                          <FiFileText />
-
-                          View Certificate
-
-                        </a>
-
-                      )}
-
-                    </div>
-
-                  )}
-
-                </div>
-
-              </motion.article>
-
-            </Reveal>
-
-          ))}
-
-        </div>
-
-
-        {/* =================================================
-            SUMMARY
-        ================================================= */}
-
-        <Reveal>
-
-          <div className="certification-summary">
-
-            <div>
-
-              <strong>
-                7+
-              </strong>
-
-              <span>
-                Technical Credentials
-              </span>
-
-            </div>
-
-
-            <div>
-
-              <strong>
-                AI
-              </strong>
-
-              <span>
-                Responsible & Generative AI
-              </span>
-
-            </div>
-
-
-            <div>
-
-              <strong>
-                WEB
-              </strong>
-
-              <span>
-                Full-Stack Development
-              </span>
-
-            </div>
-
-
-            <div>
-
-              <strong>
-                CS
-              </strong>
-
-              <span>
-                Cybersecurity & Databases
-              </span>
-
-            </div>
-
+              <FaLinkedinIn aria-hidden="true" />
+              <span>View All Certifications</span>
+              <FiArrowUpRight aria-hidden="true" />
+            </motion.a>
           </div>
-
         </Reveal>
-
       </div>
     </section>
   );
 }
-
 
 export default Certifications;

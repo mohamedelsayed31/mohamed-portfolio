@@ -1,9 +1,5 @@
-import { motion } from "framer-motion";
-import {
-  FaGithub,
-  FaLinkedinIn,
-} from "react-icons/fa6";
-
+import { motion, useReducedMotion } from "framer-motion";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import {
   FiArrowUpRight,
   FiMapPin,
@@ -11,7 +7,6 @@ import {
   FiCode,
   FiCalendar,
 } from "react-icons/fi";
-
 import Reveal from "./Reveal";
 
 const focusAreas = [
@@ -22,282 +17,175 @@ const focusAreas = [
   "Database Design",
 ];
 
+// Counts reflect the seven experiences and six projects discussed for the portfolio.
 const stats = [
+  { value: "7", label: "Experiences", href: "#experience" },
+  { value: "6", label: "Projects", href: "#projects" },
+  { value: "2", label: "IEEE Papers", href: "#research" },
+  { value: "2027", label: "Graduation" },
+];
+
+const profileInfo = [
   {
-    value: "7+",
-    label: "Experiences",
+    icon: FiBookOpen,
+    label: "Education",
+    title: "B.S. Computer Science",
+    detail: "Software Engineering — MSA University",
   },
   {
-    value: "4+",
-    label: "Projects",
+    icon: FiMapPin,
+    label: "Location",
+    title: "Alexandria, Egypt",
+    detail: "Open to remote & on-site opportunities",
   },
   {
-    value: "2",
-    label: "IEEE Papers",
-  },
-  {
-    value: "2027",
+    icon: FiCalendar,
     label: "Graduation",
+    title: "July 2027",
+    detail: "Expected graduation",
+  },
+  {
+    icon: FiCode,
+    label: "Current Focus",
+    title: "Full-Stack Development",
+    detail: ".NET · React · APIs · Databases",
   },
 ];
 
 function About() {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section
-      className="about-premium-section"
-      id="about"
-    >
+    <section className="about-spotlight" id="about" aria-labelledby="as-title">
       <div className="container">
-
         <Reveal>
-          <div className="about-premium-heading">
-            <span>WHO I AM</span>
-
-            <h2>
-              About
-              <strong> Me.</strong>
-            </h2>
-
+          <header className="as-heading">
+            <h2 id="as-title">About <strong>Me.</strong></h2>
             <p>
-              Software Engineering student focused on
-              building reliable, scalable and meaningful
-              digital products.
+              Software Engineering student building reliable,
+              scalable and meaningful digital products.
             </p>
-          </div>
+          </header>
         </Reveal>
 
-        <div className="about-premium-layout">
-
-          {/* LEFT PROFILE */}
-
+        <div className="as-layout">
           <Reveal>
             <motion.div
-              className="about-profile-card-v2"
-              whileHover={{
-                y: -7,
-              }}
+              className="as-profile as-panel"
+              whileHover={reduceMotion ? undefined : { y: -3 }}
+              transition={{ duration: 0.25 }}
             >
-              <div className="about-photo-v2">
-
-                <div className="about-photo-glow"></div>
-
+              <div className="as-photo">
                 <img
                   src="/images/profile.jpeg"
                   alt="Mohamed Elsayed"
+                  loading="lazy"
+                  decoding="async"
                 />
-
-                <div className="about-available">
-                  <span></span>
+                <div className="as-availability">
+                  <span aria-hidden="true" />
                   Available for opportunities
                 </div>
-
               </div>
 
-              <div className="about-profile-content">
-                <span className="about-profile-label">
-                  SOFTWARE ENGINEER
-                </span>
+              <div className="as-profile-content">
+                <h3>Mohamed Elsayed</h3>
+                <p>Software Engineering Student · Full-Stack Developer</p>
 
-                <h3>
-                  Mohamed Elsayed
-                </h3>
-
-                <p>
-                  Full-Stack Developer
-                </p>
-
-                <div className="about-social-buttons">
-
+                <div className="as-socials">
                   <motion.a
                     href="https://www.linkedin.com/in/mohamed-elsayed-444003298/"
                     target="_blank"
-                    rel="noreferrer"
-                    whileHover={{
-                      y: -3,
-                    }}
-                    className="about-social linkedin-about"
+                    rel="noopener noreferrer"
+                    className="as-social as-linkedin"
+                    whileHover={reduceMotion ? undefined : { y: -2 }}
                   >
-                    <FaLinkedinIn />
-
+                    <FaLinkedinIn aria-hidden="true" />
                     LinkedIn
-
-                    <FiArrowUpRight />
+                    <FiArrowUpRight aria-hidden="true" />
                   </motion.a>
-
                   <motion.a
                     href="https://github.com/mohamedelsayed31"
                     target="_blank"
-                    rel="noreferrer"
-                    whileHover={{
-                      y: -3,
-                    }}
-                    className="about-social github-about"
+                    rel="noopener noreferrer"
+                    className="as-social as-github"
+                    whileHover={reduceMotion ? undefined : { y: -2 }}
                   >
-                    <FaGithub />
-
+                    <FaGithub aria-hidden="true" />
                     GitHub
-
-                    <FiArrowUpRight />
+                    <FiArrowUpRight aria-hidden="true" />
                   </motion.a>
-
                 </div>
               </div>
             </motion.div>
           </Reveal>
 
-
-          {/* RIGHT SIDE */}
-
-          <div className="about-right-v2">
-
-            <Reveal delay={0.05}>
-              <div className="about-intro-card">
-
-                <span className="about-small-label">
-                  A LITTLE ABOUT ME
-                </span>
-
-                <h3>
-                  Hello, I'm Mohamed.
-                </h3>
+          <div className="as-right">
+            <Reveal delay={reduceMotion ? 0 : 0.05}>
+              <div className="as-intro as-panel">
+                <h3>Hello, I'm Mohamed.</h3>
 
                 <p>
-                  I'm a Computer Science student specializing
-                  in Software Engineering with hands-on
-                  experience building full-stack applications
-                  using ASP.NET Core, React, Laravel, PHP,
-                  Node.js and modern database technologies.
+                  I'm a <strong>Computer Science student at MSA University</strong>,
+                  specializing in Software Engineering. I build full-stack
+                  applications using ASP.NET Core, React, Laravel, PHP, Node.js
+                  and modern relational and NoSQL databases.
                 </p>
 
                 <p>
-                  I enjoy turning real-world requirements into
-                  clean, maintainable software and continuously
-                  expanding my experience through projects,
-                  internships and academic research.
+                  My interests span scalable backend systems, API design and
+                  maintainable software architecture. Through projects, internships
+                  and academic research, I combine practical development with
+                  a strong engineering foundation.
                 </p>
 
-                <div className="about-focus-tags">
-                  {focusAreas.map((item) => (
-                    <span key={item}>
-                      {item}
-                    </span>
-                  ))}
+                <div className="as-focus">
+                  {focusAreas.map((item) => <span key={item}>{item}</span>)}
                 </div>
-
               </div>
             </Reveal>
 
-
-            {/* STATS */}
-
-            <div className="about-stats-v2">
+            <div className="as-stats">
               {stats.map((stat, index) => (
-                <Reveal
-                  key={stat.label}
-                  delay={index * 0.05}
-                >
-                  <motion.div
-                    className="about-stat-card"
-                    whileHover={{
-                      y: -5,
-                    }}
-                  >
-                    <strong>
-                      {stat.value}
-                    </strong>
-
-                    <span>
-                      {stat.label}
-                    </span>
-                  </motion.div>
+                <Reveal key={stat.label} delay={reduceMotion ? 0 : index * 0.04}>
+                  {stat.href ? (
+                    <motion.a
+                      href={stat.href}
+                      className="as-stat"
+                      whileHover={reduceMotion ? undefined : { y: -3 }}
+                    >
+                      <strong>{stat.value}</strong>
+                      <span>{stat.label}</span>
+                    </motion.a>
+                  ) : (
+                    <motion.div
+                      className="as-stat"
+                      whileHover={reduceMotion ? undefined : { y: -3 }}
+                    >
+                      <strong>{stat.value}</strong>
+                      <span>{stat.label}</span>
+                    </motion.div>
+                  )}
                 </Reveal>
               ))}
             </div>
 
-
-            {/* INFO */}
-
             <Reveal>
-              <div className="about-info-panel">
-
-                <div className="about-info-row">
-                  <div className="about-info-icon">
-                    <FiBookOpen />
+              <div className="as-info as-panel">
+                {profileInfo.map(({ icon: Icon, label, title, detail }) => (
+                  <div className="as-info-item" key={label}>
+                    <div className="as-info-icon">
+                      <Icon aria-hidden="true" />
+                    </div>
+                    <div className="as-info-text">
+                      <span>{label}</span>
+                      <strong>{title}</strong>
+                      <p>{detail}</p>
+                    </div>
                   </div>
-
-                  <div>
-                    <span>Education</span>
-
-                    <strong>
-                      B.S. Computer Science
-                    </strong>
-
-                    <p>
-                      Software Engineering — MSA University
-                    </p>
-                  </div>
-                </div>
-
-
-                <div className="about-info-row">
-                  <div className="about-info-icon">
-                    <FiMapPin />
-                  </div>
-
-                  <div>
-                    <span>Location</span>
-
-                    <strong>
-                      Alexandria, Egypt
-                    </strong>
-
-                    <p>
-                      Open to remote & on-site opportunities
-                    </p>
-                  </div>
-                </div>
-
-
-                <div className="about-info-row">
-                  <div className="about-info-icon">
-                    <FiCalendar />
-                  </div>
-
-                  <div>
-                    <span>Graduation</span>
-
-                    <strong>
-                      July 2027
-                    </strong>
-
-                    <p>
-                      Software Engineering Track
-                    </p>
-                  </div>
-                </div>
-
-
-                <div className="about-info-row">
-                  <div className="about-info-icon">
-                    <FiCode />
-                  </div>
-
-                  <div>
-                    <span>Current Focus</span>
-
-                    <strong>
-                      Full-Stack Development
-                    </strong>
-
-                    <p>
-                      .NET · React · APIs · Databases
-                    </p>
-                  </div>
-                </div>
-
+                ))}
               </div>
             </Reveal>
-
           </div>
         </div>
       </div>
