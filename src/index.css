@@ -13878,3 +13878,63 @@ img {
   }
 
 }
+
+/* =====================================================
+   LIFELINK AI — TEAL ACCENT
+===================================================== */
+
+.featured-teal {
+  border-color: rgba(20, 184, 166, 0.16);
+}
+
+.featured-teal::after {
+  content: "";
+
+  position: absolute;
+
+  width: 320px;
+  height: 320px;
+
+  right: -180px;
+  bottom: -190px;
+
+  border-radius: 50%;
+
+  background: #14b8a6;
+
+  filter: blur(90px);
+
+  opacity: 0.12;
+
+  pointer-events: none;
+}
+
+.featured-teal .featured-project-category {
+  color: #2dd4bf;
+}
+
+.featured-teal .featured-project-tech span {
+  color: #7acfc4;
+
+  border-color: rgba(20, 184, 166, 0.25);
+
+  background: rgba(20, 184, 166, 0.055);
+}
+
+.featured-teal .project-github {
+  border-color: rgba(20, 184, 166, 0.25);
+
+  color: #99e0d7;
+}
+
+.featured-teal .project-github:hover {
+  background: rgba(20, 184, 166, 0.09);
+
+  border-color: rgba(20, 184, 166, 0.55);
+
+  color: #ffffff;
+}
+
+.featured-teal:hover {
+  border-color: rgba(20, 184, 166, 0.4);
+}

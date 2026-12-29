@@ -12,6 +12,42 @@ import Reveal from "./Reveal";
 const projects = [
   {
     category:
+      "AI-Powered Healthcare & Assistive Technology",
+
+    title:
+      "LifeLink AI",
+
+    description:
+      "An AI-powered assistive communication system designed to help patients with limited mobility communicate their needs through personalized hand and arm gestures, object-based interaction, eye tracking and facial recognition. The platform integrates real-time nurse dashboards, BLE proximity detection and augmented reality to support accessible patient-caregiver communication.",
+
+    image:
+      "/images/LifeLink_AI.png",
+
+    tech: [
+      "Python",
+      "React",
+      "FastAPI",
+      "MediaPipe",
+      "OpenCV",
+      "YOLO",
+      "Computer Vision",
+      "BLE",
+      "AR",
+    ],
+
+    github:
+      "https://github.com/mohamedelsayed31/LifeLink-AI",
+
+    live:
+      null,
+
+    accent:
+      "teal",
+  },
+
+
+  {
+    category:
       "Automotive Management Platform",
 
     title:
